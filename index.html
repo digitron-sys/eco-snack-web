@@ -86,7 +86,8 @@ input,textarea{width:100%;padding:13px;border:1px solid #ddd;border-radius:14px;
   </a>
 
   <h2>Yang menarik di Eco Snack</h2>
-  <div class="card" style="margin-bottom:14px"><div class="row" onclick="go('produk')"><div class="ico">🍿</div><div><b>Lihat Semua Snack</b><span>Pilih snack per kategori, masuk keranjang</span></div><i>›</i></div></div>
+  <div class="card" style="margin-bottom:14px"><div class="row" onclick="location.href='/blog'"><div class="ico">📖</div><div><b>Blog &amp; Tips Snack</b><span>Rekomendasi snack untuk keluarga &amp; tamu</span></div><i>›</i></div>
+    <div class="row" onclick="go('produk')"><div class="ico">🍿</div><div><b>Lihat Semua Snack</b><span>Pilih snack per kategori, masuk keranjang</span></div><i>›</i></div></div>
   <div class="card">
     <div class="row" onclick="go('voucher')"><div class="ico">🪙</div><div><b>Eco Poin</b><span>Kumpulkan poin, tukar voucher!</span></div><i>›</i></div>
     <div class="row" onclick="go('voucher')"><div class="ico">🎟️</div><div><b>Eco Voucher</b><span>Voucher berbagai penawaran menarik!</span></div><i>›</i></div>
@@ -161,7 +162,7 @@ input,textarea{width:100%;padding:13px;border:1px solid #ddd;border-radius:14px;
 
 <script>
 // GANTI nomor WhatsApp toko (format 62, tanpa + dan tanpa 0 di depan)
-const WA = "6282226061116";
+const WA = "6281234567890";
 
 function go(id){
   document.querySelectorAll('.tab').forEach(t=>t.classList.toggle('on',t.id===id));
