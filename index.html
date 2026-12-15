@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Eco Snack Masaran – Pusat Snack Kiloan</title>
+<meta name="description" content="Eco Snack Masaran, pusat snack kiloan. Garansi renyah 100%. Pesan Pick Up atau Delivery via WhatsApp.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--main:#ff6a00;--main-soft:#fff4ea;--yellow:#fffbe8;--pink:#fff0f3;--red:#e0143c;--bg:#f2f3f7;--text:#16181d;--muted:#5d6370}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Plus Jakarta Sans',system-ui,sans-serif;background:var(--bg);color:var(--text);display:flex;justify-content:center}
+.app{width:100%;max-width:480px;min-height:100vh;padding:16px 16px 120px;position:relative}
+.card{background:#fff;border-radius:24px;box-shadow:0 2px 10px rgba(0,0,0,.07)}
+.welcome{padding:26px 20px;text-align:center;position:relative}
+.welcome h1{font-size:22px;font-weight:800;padding:0 30px}
+.welcome p{color:var(--muted);margin:10px 0 18px}
+.btn{display:inline-block;background:var(--main);color:#fff;font-weight:700;font-size:17px;border:0;border-radius:40px;padding:14px 48px;cursor:pointer;text-decoration:none;box-shadow:0 4px 12px rgba(255,106,0,.35)}
+h2{font-size:21px;font-weight:800;margin:26px 0 14px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.opt{border-radius:22px;padding:18px;text-decoration:none;color:var(--text);border:1px solid #f5e3cf;display:block}
+.opt.a{background:var(--main-soft)}.opt.b{background:var(--yellow)}
+.ico{width:62px;height:62px;background:#fff;border-radius:16px;display:grid;place-items:center;font-size:32px;margin-bottom:14px}
+.opt b{display:block;font-size:20px;color:var(--main);margin-bottom:6px}
+.opt span{font-size:14px;color:var(--muted)}
+.gift{background:var(--pink);border:1px solid #fbd9e0;border-radius:22px;padding:16px;display:flex;align-items:center;gap:14px;margin-top:14px;text-decoration:none;color:var(--text)}
+.gift b{color:var(--red);font-size:19px;display:block}
+.gift span{font-size:14px;color:var(--muted)}
+.row{display:flex;align-items:center;gap:14px;padding:16px;border-bottom:1px solid #eee;cursor:pointer}
+.row:last-child{border:0}
+.row .ico{background:var(--main-soft);width:56px;height:56px;margin:0;font-size:26px}
+.row b{display:block;font-size:17px}.row span{font-size:14px;color:var(--muted)}
+.row i{margin-left:auto;color:#aaa;font-style:normal;font-size:22px}
+.tab{display:none}.tab.on{display:block}
+.box{padding:20px;line-height:1.6}
+.box h3{margin-bottom:8px}
+.box ul{padding-left:20px;color:var(--muted)}
+input,textarea{width:100%;padding:13px;border:1px solid #ddd;border-radius:14px;font:inherit;margin-bottom:12px}
+.nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:480px;background:#fff;border-radius:28px 28px 0 0;display:flex;justify-content:space-around;padding:12px 8px calc(12px + env(safe-area-inset-bottom));box-shadow:0 -3px 14px rgba(0,0,0,.08)}
+.nav button{background:none;border:0;font:inherit;font-size:14px;color:var(--muted);display:flex;flex-direction:column;align-items:center;gap:2px;cursor:pointer;width:25%}
+.nav button em{font-style:normal;font-size:26px}
+.nav button.on{color:var(--main);font-weight:800}
+.nav .gap{width:60px}
+.chat{position:fixed;bottom:calc(30px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);width:68px;height:68px;border-radius:50%;background:linear-gradient(#ffc400,#ff6a00);border:6px solid #fff;display:grid;place-items:center;font-size:28px;text-decoration:none;box-shadow:0 4px 14px rgba(0,0,0,.2);z-index:5}
+
+.chips{display:flex;gap:8px;overflow-x:auto;padding:4px 0 10px;scrollbar-width:none}
+.chips button{flex:none;border:1px solid #f0d9c2;background:#fff;color:var(--text);padding:8px 14px;border-radius:30px;font:inherit;font-size:13px;font-weight:700;cursor:pointer}
+.chips button.on{background:var(--main);color:#fff;border-color:var(--main)}
+.p{display:flex;align-items:center;gap:10px;padding:12px 14px;border-bottom:1px solid #eee}
+.p:last-child{border:0}.p div{flex:1}.p b{font-size:14px;display:block}.p span{font-size:13px;color:var(--main);font-weight:700}
+.q{display:flex;align-items:center;gap:10px}
+.q button{width:32px;height:32px;border-radius:50%;border:0;background:var(--main);color:#fff;font-size:18px;font-weight:800;cursor:pointer}
+.q button.m{background:#eee;color:var(--text)}.q i{min-width:18px;text-align:center;font-style:normal;font-weight:800}
+.bar{position:fixed;bottom:calc(96px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);width:calc(100% - 32px);max-width:448px;background:var(--text);color:#fff;border-radius:18px;padding:12px 16px;display:none;justify-content:space-between;align-items:center;z-index:4;cursor:pointer;font-weight:700}
+.modes{display:flex;gap:8px;margin-bottom:14px}.modes button{flex:1;padding:10px 4px;border-radius:14px;border:1px solid #f0d9c2;background:#fff;font:inherit;font-size:13px;font-weight:700;cursor:pointer}
+.modes button.on{background:var(--main-soft);border-color:var(--main);color:var(--main)}
+.tot{display:flex;justify-content:space-between;font-weight:800;font-size:18px;padding:14px;border-top:2px dashed #eee}
+#bdg{background:var(--red);color:#fff;border-radius:10px;font-size:11px;padding:1px 6px;margin-left:2px}
+.app{padding-bottom:170px}
+</style>
+</head>
+<body>
+<div class="app">
+
+<!-- HOME -->
+<section class="tab on" id="home">
+  <div class="card welcome">
+    <h1>Selamat Datang di Eco Snack</h1>
+    <p>Pusat snack kiloan, garansi renyah 100%!</p>
+    <button class="btn" onclick="go('akun')">Daftar Member</button>
+  </div>
+
+  <h2>Mau Pesan Sekarang?</h2>
+  <div class="grid">
+    <a class="opt a" href="#" onclick="order('Pick Up');return false">
+      <div class="ico">🛍️</div><b>Pick Up</b><span>Ambil di toko tanpa antri</span>
+    </a>
+    <a class="opt b" href="#" onclick="order('Delivery');return false">
+      <div class="ico">🛵</div><b>Delivery</b><span>Segera diantar ke lokasimu</span>
+    </a>
+  </div>
+  <a class="gift" href="#" onclick="order('Kirim Hadiah (hampers snack)');return false">
+    <div class="ico" style="margin:0">🎁</div>
+    <div><b>Kirim Hadiah</b><span>Hampers snack enak untuk orang spesial, kirimkan sekarang juga.</span></div>
+  </a>
+
+  <h2>Yang menarik di Eco Snack</h2>
+  <div class="card" style="margin-bottom:14px"><div class="row" onclick="go('produk')"><div class="ico">🍿</div><div><b>Lihat Semua Snack</b><span>Pilih snack per kategori, masuk keranjang</span></div><i>›</i></div></div>
+  <div class="card">
+    <div class="row" onclick="go('voucher')"><div class="ico">🪙</div><div><b>Eco Poin</b><span>Kumpulkan poin, tukar voucher!</span></div><i>›</i></div>
+    <div class="row" onclick="go('voucher')"><div class="ico">🎟️</div><div><b>Eco Voucher</b><span>Voucher berbagai penawaran menarik!</span></div><i>›</i></div>
+  </div>
+</section>
+
+<!-- VOUCHER -->
+<section class="tab" id="voucher">
+  <h2>Voucher &amp; Poin Member</h2>
+  <div class="card box">
+    <h3>Cara dapat poin</h3>
+    <ul>
+      <li>Belanja min. Rp50.000 = 1 poin (berlaku kelipatan)</li>
+      <li>100 poin = voucher potongan Rp15.000</li>
+      <li>Voucher langsung bisa dipakai tanpa minimal belanja</li>
+      <li>Poin tidak ada masa kedaluwarsa</li>
+    </ul>
+    <br><h3>Benefit lain</h3>
+    <ul><li>Member paling aktif dapat hadiah dari toko</li><li>Info promo &amp; cabang baru lebih dulu</li></ul>
+  </div>
+</section>
+
+<!-- PRODUK -->
+<section class="tab" id="produk">
+  <h2>Daftar Snack</h2>
+  <input id="cari" placeholder="🔍 Cari snack..." oninput="q=this.value;rp()">
+  <div class="chips" id="chips"></div>
+  <div class="card" id="plist"></div>
+  <p style="font-size:12px;color:var(--muted);margin-top:10px">Harga per ons (100 gram) atau per pcs/pack sesuai keterangan. 1 kg = 10 ons. Stok dikonfirmasi admin.</p>
+</section>
+
+<!-- PESANAN -->
+<section class="tab" id="pesanan">
+  <h2>Keranjang</h2>
+  <div class="modes" id="modes"></div>
+  <div class="card" id="clist"></div>
+  <div class="card box" style="margin-top:14px">
+    <input id="cn" placeholder="Nama Anda">
+    <textarea id="ca" rows="2" placeholder="Alamat (untuk Delivery / Hadiah)"></textarea>
+    <button class="btn" style="width:100%;padding:14px" onclick="checkout()">Kirim Pesanan via WhatsApp</button>
+  </div>
+</section>
+
+<!-- AKUN -->
+<section class="tab" id="akun">
+  <h2>Daftar Member</h2>
+  <div class="card box">
+    <input id="nama" placeholder="Nama lengkap">
+    <input id="hp" type="tel" placeholder="Nomor HP">
+    <textarea id="alamat" rows="3" placeholder="Alamat"></textarea>
+    <button class="btn" style="width:100%;padding:14px" onclick="daftar()">Daftar Sekarang</button>
+  </div>
+  <div class="card box" style="margin-top:14px">
+    <h3>Eco Snack Masaran</h3>
+    <p style="color:var(--muted)">Pertigaan Pasar Masaran, Kec. Masaran, Sragen, Jawa Tengah.</p>
+  </div>
+</section>
+
+</div>
+
+<a class="chat" href="#" onclick="wa('Halo Eco Snack, saya mau tanya.');return false" aria-label="Chat WhatsApp">💬</a>
+
+<div class="bar" id="bar" onclick="go('pesanan')"><span id="bn"></span><span>Lihat Keranjang ›</span></div>
+
+<nav class="nav">
+  <button class="on" data-t="home" onclick="go('home')"><em>🍔</em>Home</button>
+  <button data-t="voucher" onclick="go('voucher')"><em>🎟️</em>Voucher</button>
+  <span class="gap"></span>
+  <button data-t="pesanan" onclick="go('pesanan')"><em>🧾</em>Pesanan<b id="bdg"></b></button>
+  <button data-t="akun" onclick="go('akun')"><em>👤</em>Akun</button>
+</nav>
+
+<script>
+// GANTI nomor WhatsApp toko (format 62, tanpa + dan tanpa 0 di depan)
+const WA = "6282226061116";
+
+function go(id){
+  document.querySelectorAll('.tab').forEach(t=>t.classList.toggle('on',t.id===id));
+  document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('on',b.dataset.t===id));
+  window.scrollTo(0,0);
+}
+function wa(text){
+  window.open("https://wa.me/"+WA+"?text="+encodeURIComponent(text),"_blank");
+}
+
+function daftar(){
+  const n=document.getElementById('nama').value.trim(),
+        h=document.getElementById('hp').value.trim(),
+        a=document.getElementById('alamat').value.trim();
+  if(!n||!h||!a){alert("Mohon lengkapi nama, nomor HP, dan alamat.");return;}
+  wa("Halo Eco Snack, saya mau daftar member.\nNama: "+n+"\nNo HP: "+h+"\nAlamat: "+a);
+}
+
+const RAW=`TWISTER STROBERRY|5000
+TWISTER VANILLA|5000
+TWISTER SUSU|5000
+TWISTER COKLAT|5000
+TWISTER PANDAN|5000
+TWISTER PACK|10000|p
+KOLONG UNGU|5000
+USUS AYAM|7000
+USUS AYAM PEDAS|7000
+WAFELLO|6000
+WAFER NISSIN|6400
+WALANGAN COKLAT|5000
+WALANGAN PACK|15000|p
+WIDARAN DONUT|3800
+WIDARAN MINI|6000
+WIDARAN WARNA|5000
+YOLA COKLAT|5000
+YOLA PANDAN|5000
+CENDOL PEDAS|5600
+CENDOL JAGUNG|5000
+RAMBUT NENEK|12000
+KEONG PEDAS|4000
+TORTILA BALADO|7400
+TORTILA IJO|7400
+TWIST CORN|6600
+TWIST KOMO|6000
+TWIST TWIST|6000
+STIK TELA|5000
+STIK TALES|6000
+STIK BALADO|5000
+STIK BAWANG|5000
+STIK JAIPONG|5000
+STIK PEDAS|4000
+STIK SUKUN|8000
+STIK KENTANG PACK|10000|p
+SUMPIA|5000
+SUS COKLAT|7000
+SUS PANJANG|9000
+SUS COKLAT PACK|10000|p
+TAHU BESAR|6600
+TAHU MINI|6600
+TALES SP|6000
+TALES BALADO|6000
+TALES ASIN|6000
+TAPE|4000
+TARO|6000
+TARO KERUCUT|5000
+TELO UNGU|5000
+TELUR IKAN|6000
+TELUR IKAN PEDAS|6000
+TEMPE SAGU|5000
+TEMPE SAGU PACK|13000|p
+TENGIRI|8000
+TENGIRI CILACAP|10000
+TONGKOL JENGKOL|4200
+SALE LIDAH|7000
+SALE JARI|6000
+SALE PISANG KERING|4000
+SALE PACK|10000|p
+SEBLAK CEKER|4800
+SEBLAK KENCUR|5000
+SEBLAK RAFAEL|6000
+SEBLAK STIK|5000
+SEBLAK BETON|5600
+SEBLAK CIMI|5000
+SEBLAK CAMPUR PACK|13000|p
+SEMPRONG PANJANG|5000
+SEMPRONG WIJEN|6600
+SEMPRONG WARNA|3600
+SINGKONG BASAH|6000
+SINGKONG BAKAR|7000
+SINGKONG BALADO|5000
+SINGKONG SP|6000
+SINGKONG PEDAS|4000
+SINGKONG KEJU|6600
+SINGKONG KEJU PEDAS|4600
+SINGKONG KARI PEDAS|4600
+SIOMAY|4000
+SIOMAY PEDAS|4000
+SOTONG PEDAS|4800
+SOTONG MIX|5000
+SPIRAL PEDAS|3800
+SAKURA WARNA|5600
+SAKURA ZEKO|5600
+BISKUIT KELAPA|2600
+KP O SM|3000
+KP BESAR|5000
+POTATO BAMBU|6000
+KRIP ASIN|4000
+TAIKO KREZZ|4000|p
+BASRENG BANDUNG ASIN|5000
+BASRENG BANDUNG PEDAS|5000
+BASRENG KOIN|5000
+BASRENG BAGJA|4600
+BASRENG PACK|13000|p
+BOLU KERING|7000
+BOLU DONAT|7000
+BOLU SENYUM|6000
+BOLU ISTIMEWA|7000
+BOLU PANGGANG PACK|12000|p
+BOLU KETAN|20000|p
+BROWNIES|23000|p
+BRONDONG|6000
+CIRENG JDP|5000
+CIKUR|4000
+COKLAT PAYUNG|1500|p
+KERIPIK GADUNG|6000
+HEXA MAKRONI ASIN|5000
+MAKRONI SPIRAL|6000
+ATOM PEDAS|6000
+KACANG ATOM|5000
+KUE TAMBANG|3600
+KUE KERING JAHE|6000
+PANGSIT|4000
+DOLLAR|5000
+OPAK SAYUR|4000
+RENGGINANG KETAN|7000
+RENGGINANG|7000
+RENGGINANG TERASI|7000
+RENGGINANG PACK|15000|p
+PEYEK KACANG|6000
+KACANG SEMBUNYI|4000
+KACANG ASHOKA|9000
+KACANG CAMPUR PACK|10000|p
+KORO KULIT PACK|10000|p
+SAGU KRISPI|6000
+SLONDOK|5000
+SLONDOK BESAR|6600
+BANGKET JAHE|5000
+TING TING JAHE|5000
+BALOK ASIN|3000
+LANTING UDANG|5000
+SNACK PANDAWA|5600
+SOSIS PEDAS|5000
+KERUPUK BUAH|10000|p
+INTIP MADU|13000|p
+ASTOR|5000
+ASTOR DANISH|20000|p
+PIE MIX|25000|p
+PIE SUSU|25000|p
+BAKPIA|25000|p
+KENZLER BESAR|8500|p
+KANZLER|10000|p
+ROTI TAWAR|15000|p
+PASTRY C|25000|p
+KOYA|12000|p
+JELLY JERUK|33000|p
+MADU KECIL|75000|p
+MADU BESAR|135000|p
+MANCO KETAN|8000
+OAT NARAYA|38000|p
+MIE LIDI PACK|1000|p
+REMUKAN|1000|p
+PERMEN KINDER|2000|p
+PERMEN SUSU|1000|p
+PERMEN PACK|2500|p
+PERMEN LOLIPOP SURYA|3500|p
+PERMEN LOLIPOP OKE|3000|p
+TEH PUCUK|3500|p
+AQUAVIVA|3000|p
+CIMORY DRINK|8500|p
+CIMORY UHT 250|7500|p
+CIMORY SQ BESAR|9500|p
+CIMORY SQ KECIL|8500|p
+YAKULT|2500|p
+INDOMILK KIDS|4000|p
+LEE MINERAL|3500|p`;
+const CATS=[["Pack & Paket",/PACK/],["Minuman",/CIMORY|YAKULT|TEH PUCUK|AQUAVIVA|INDOMILK|LEE MINERAL/],["Permen & Lainnya",/PERMEN|REMUKAN|MIE LIDI|PAYUNG|MADU|OAT/],["Kue & Bolu",/BOLU|KUE|BISKUIT|BANGKET|DONUT|BROWNIES|PIE|BAKPIA|ROTI|PASTRY|ASTOR|KENZLER|KANZLER|INTIP|KOYA|JELLY|TING|KUERING/],["Kacang & Rengginang",/KACANG|PEYEK|RENGG|SAGU|TEMPE|OPAK/],["Stik, Sus & Wafer",/STIK|SUS|WAF|YOLA|TWISTER|WIDARAN|WALANGAN|SUMPIA|CENDOL|SEMPRONG|TARO|TAIKO|PANGSIT|KOLONG|SAKURA|DOLLAR|SPIRAL|MAKRONI/],["Seblak & Kerupuk",/SEBLAK|BASRENG|CIRENG|KERUPUK|CIKUR|SIOMAY|USUS|CEKER|KEONG|SOTONG|LANTING|BRONDONG|KP |SLONDOK|SOSIS|RAMBUT|TENGIRI|TELUR|TONGKOL|ATOM|BALOK|SNACK/]];
+const items=RAW.trim().split("\n").map(l=>{const[a,b,c]=l.split("|"),n=a.trim();let k="Keripik & Singkong";for(const[x,r]of CATS)if(r.test(n)){k=x;break}return{n,p:+b,u:c==="p"?"pcs":"ons",c:k}});
+let kat="Semua",q="",cart={},mode="Pick Up";
+const rp_=x=>"Rp"+x.toLocaleString("id-ID");
+function rp(){
+  const cs=["Semua",...new Set(items.map(i=>i.c))];
+  document.getElementById("chips").innerHTML=cs.map(c=>`<button class="${c===kat?'on':''}" onclick="kat='${c.replace(/'/g,"")}';rp()">${c}</button>`).join("");
+  const t=q.toLowerCase();
+  document.getElementById("plist").innerHTML=items.map((it,k)=>({it,k})).filter(({it})=>(kat==="Semua"||it.c===kat)&&it.n.toLowerCase().includes(t)).map(({it,k})=>`<div class="p"><div><b>${it.n}</b><span>${rp_(it.p)} / ${it.u}</span></div><div class="q">${cart[k]?`<button class="m" onclick="add(${k},-1)">−</button><i>${cart[k]}</i>`:""}<button onclick="add(${k},1)">+</button></div></div>`).join("")||'<div class="box">Snack tidak ditemukan.</div>';
+}
+function add(k,d){cart[k]=(cart[k]||0)+d;if(cart[k]<=0)delete cart[k];rp();rc()}
+function total(){return Object.entries(cart).reduce((s,[k,v])=>s+items[k].p*v,0)}
+function rc(){
+  const ks=Object.keys(cart),n=ks.length;
+  document.getElementById("modes").innerHTML=["Pick Up","Delivery","Kirim Hadiah"].map(m=>`<button class="${m===mode?'on':''}" onclick="mode='${m}';rc()">${m}</button>`).join("");
+  document.getElementById("clist").innerHTML=n?ks.map(k=>{const it=items[k],v=cart[k];return `<div class="p"><div><b>${it.n}</b><span>${v} ${it.u}${it.u==="ons"?" ("+v*100+" g)":""} · ${rp_(it.p*v)}</span></div><div class="q"><button class="m" onclick="add(${k},-1)">−</button><i>${v}</i><button onclick="add(${k},1)">+</button></div></div>`}).join("")+`<div class="tot"><span>Total</span><span>${rp_(total())}</span></div>`:'<div class="box">Keranjang masih kosong. <a href="#" onclick="go(\'produk\');return false" style="color:var(--main);font-weight:700">Pilih snack</a></div>';
+  document.getElementById("bdg").textContent=n||"";
+  const b=document.getElementById("bar");b.style.display=n?"flex":"none";
+  document.getElementById("bn").textContent=n+" item · "+rp_(total());
+}
+function checkout(){
+  const ks=Object.keys(cart);if(!ks.length){alert("Keranjang masih kosong.");return}
+  const n=document.getElementById("cn").value.trim(),a=document.getElementById("ca").value.trim();
+  if(!n){alert("Mohon isi nama Anda.");return}
+  if(mode!=="Pick Up"&&!a){alert("Mohon isi alamat.");return}
+  const L=ks.map(k=>`- ${items[k].n} x ${cart[k]} ${items[k].u} = ${rp_(items[k].p*cart[k])}`).join("\n");
+  wa(`Halo Eco Snack Masaran, saya mau pesan (${mode}).\nNama: ${n}${a?"\nAlamat: "+a:""}\n\n${L}\n\nTotal: ${rp_(total())}\n(Ongkir/stok mohon dikonfirmasi)`);
+}
+function order(j){mode=j.startsWith("Kirim")?"Kirim Hadiah":j;rc();go("produk")}
+rp();rc();
+</script>
+</body>
+</html>
