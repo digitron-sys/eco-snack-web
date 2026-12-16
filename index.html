@@ -3,10 +3,18 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Eco Snack Masaran – Pusat Snack Kiloan</title>
-<meta name="description" content="Eco Snack Masaran, pusat snack kiloan. Garansi renyah 100%. Pesan Pick Up atau Delivery via WhatsApp.">
+<title>Toko Snack Kiloan Masaran Sragen | Eco Snack</title>
+<meta name="description" content="Pusat snack kiloan di Masaran, Sragen. Garansi renyah, boleh icip, harga terjangkau. Pesan Pick Up atau Delivery lewat WhatsApp.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link rel="canonical" href="https://eco-snack-web.vercel.app/">
+<meta property="og:title" content="Toko Snack Kiloan Masaran Sragen | Eco Snack">
+<meta property="og:description" content="Pusat snack kiloan di Masaran, Sragen. Garansi renyah, boleh icip, harga terjangkau. Pesan Pick Up atau Delivery lewat WhatsApp.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://eco-snack-web.vercel.app/">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Store","name":"Eco Snack Masaran","description":"Pusat snack kiloan di Masaran, Sragen dengan garansi renyah.","url":"https://eco-snack-web.vercel.app/","image":"https://eco-snack-web.vercel.app/gambar/hero.svg","telephone":"+6281234567890","address":{"@type":"PostalAddress","streetAddress":"Pertigaan Pasar Masaran","addressLocality":"Masaran","addressRegion":"Jawa Tengah","addressCountry":"ID"},"areaServed":"Sragen","sameAs":[]}
+</script>
 <style>
 :root{--main:#ff6a00;--main-soft:#fff4ea;--yellow:#fffbe8;--pink:#fff0f3;--red:#e0143c;--bg:#f2f3f7;--text:#16181d;--muted:#5d6370}
 *{box-sizing:border-box;margin:0;padding:0}
@@ -58,6 +66,8 @@ input,textarea{width:100%;padding:13px;border:1px solid #ddd;border-radius:14px;
 .tot{display:flex;justify-content:space-between;font-weight:800;font-size:18px;padding:14px;border-top:2px dashed #eee}
 #bdg{background:var(--red);color:#fff;border-radius:10px;font-size:11px;padding:1px 6px;margin-left:2px}
 .app{padding-bottom:170px}
+.hero{width:100%;height:auto;border-radius:22px;margin-top:14px;display:block}.why{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:6px}.why div{background:#fff;border-radius:20px;padding:12px 8px;text-align:center;box-shadow:0 2px 10px rgba(0,0,0,.06)}.why img{width:64px;height:64px;display:block;margin:0 auto 6px}.why b{font-size:12.5px;display:block;line-height:1.3}
+.catl{display:flex;flex-wrap:wrap;gap:8px}.catl a{background:#fff;color:var(--main);padding:8px 14px;border-radius:30px;font-size:13px;font-weight:700;text-decoration:none;box-shadow:0 2px 8px rgba(0,0,0,.06)}
 </style>
 </head>
 <body>
@@ -66,11 +76,18 @@ input,textarea{width:100%;padding:13px;border:1px solid #ddd;border-radius:14px;
 <!-- HOME -->
 <section class="tab on" id="home">
   <div class="card welcome">
-    <h1>Selamat Datang di Eco Snack</h1>
-    <p>Pusat snack kiloan, garansi renyah 100%!</p>
+    <h1>Eco Snack Masaran: Pusat Snack Kiloan</h1>
+    <p>Snack kiloan lengkap, garansi renyah 100%, boleh icip sebelum membeli.</p>
     <button class="btn" onclick="go('akun')">Daftar Member</button>
   </div>
 
+  <img class="hero" src="/gambar/hero.svg" width="800" height="400" alt="Toples snack kiloan warna-warni di Eco Snack Masaran">
+  <h2>Kenapa Eco Snack?</h2>
+  <div class="why">
+    <div><img src="/gambar/garansi-renyah.svg" width="64" height="64" alt="Ikon perisai garansi renyah" loading="lazy"><b>Garansi Renyah</b></div>
+    <div><img src="/gambar/boleh-icip.svg" width="64" height="64" alt="Ikon toples snack untuk icip gratis" loading="lazy"><b>Boleh Icip</b></div>
+    <div><img src="/gambar/pick-up-delivery.svg" width="64" height="64" alt="Ikon tas belanja untuk pick up dan delivery" loading="lazy"><b>Pick Up &amp; Delivery</b></div>
+  </div>
   <h2>Mau Pesan Sekarang?</h2>
   <div class="grid">
     <a class="opt a" href="#" onclick="order('Pick Up');return false">
@@ -85,6 +102,8 @@ input,textarea{width:100%;padding:13px;border:1px solid #ddd;border-radius:14px;
     <div><b>Kirim Hadiah</b><span>Hampers snack enak untuk orang spesial, kirimkan sekarang juga.</span></div>
   </a>
 
+  <h2>Kategori Snack</h2>
+  <div class="catl" id="kat-link"><a href="/snack-stik-sus-wafer">Stik, Sus &amp; Wafer</a><a href="/snack-pack-paket">Pack &amp; Paket</a><a href="/snack-kue-bolu">Kue &amp; Bolu</a><a href="/snack-seblak-kerupuk">Seblak &amp; Kerupuk</a><a href="/snack-keripik-singkong">Keripik &amp; Singkong</a><a href="/snack-kacang-rengginang">Kacang &amp; Rengginang</a><a href="/permen-dan-lainnya">Permen &amp; Lainnya</a><a href="/minuman-snack">Minuman</a><a href="/snack-basreng">Basreng</a><a href="/snack-kiloan-sragen">Semua Snack</a></div>
   <h2>Yang menarik di Eco Snack</h2>
   <div class="card" style="margin-bottom:14px"><div class="row" onclick="location.href='/blog'"><div class="ico">📖</div><div><b>Blog &amp; Tips Snack</b><span>Rekomendasi snack untuk keluarga &amp; tamu</span></div><i>›</i></div>
     <div class="row" onclick="go('produk')"><div class="ico">🍿</div><div><b>Lihat Semua Snack</b><span>Pilih snack per kategori, masuk keranjang</span></div><i>›</i></div></div>
